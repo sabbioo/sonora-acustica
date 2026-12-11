@@ -189,3 +189,123 @@ body{background:var(--bg);font-size:14px}
   .formula-expression-stacked{font-size:clamp(12px,3.5vw,16px)}
   .review-detail p,.review-example p{font-size:10px}
 }
+
+
+/* v0.7 — cerchio unitario e laboratorio di sintesi additiva */
+.trig-explorer{margin:0 0 22px;padding:20px;min-width:0}
+.trig-heading{align-items:flex-start;margin-bottom:16px}
+.trig-heading h2{margin:3px 0 5px;font-size:19px}
+.trig-heading p{margin:0;color:var(--muted);font-size:12px}
+.trig-explorer-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr);gap:18px;align-items:start}
+.trig-plot-panel{min-width:0;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0d1726}
+.trig-plot-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 8px;color:var(--muted);font-size:10px}
+.trig-circle-canvas{display:block;width:100%;height:350px;max-width:100%}
+.trig-coordinate-readout{display:flex;gap:9px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--line)}
+.trig-coordinate-readout span{display:flex;justify-content:space-between;gap:9px;min-width:125px;flex:1;padding:7px 9px;border-radius:7px;background:#142236;color:var(--muted);font:10px var(--mono)}
+.trig-coordinate-readout b{color:var(--text);font-weight:600}
+.trig-control-panel{display:grid;gap:12px;min-width:0}
+.trig-control-panel .control-group{margin:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#111d30}
+.trig-control-panel .source-select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #33465e;border-radius:8px;background:#0d1726;color:var(--text);font:inherit;font-size:12px}
+.trig-control-panel [hidden]{display:none!important}
+.trig-explanation{padding:14px;border:1px solid #35504f;border-left:3px solid var(--teal);border-radius:9px;background:#14242e}
+.trig-explanation h3{margin:5px 0 9px;font-size:15px}
+.trig-identity-formula{margin:0 0 9px;padding:10px;border-radius:7px;background:#0c1826;color:#f1d18b;text-align:center;font:600 14px/1.6 var(--mono);overflow-wrap:anywhere}
+.trig-explanation p{margin:0;color:#bdc9d2;font-size:11px;line-height:1.7}
+.trig-value-box{display:grid;grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr);gap:5px 10px;margin-top:12px;padding-top:10px;border-top:1px solid #30434d;font-size:10px}
+.trig-value-box b{color:#8eaaa8;font-weight:600}
+.trig-value-box span{color:#e2e8eb;font-family:var(--mono);overflow-wrap:anywhere}
+.trig-reference-note{margin-top:14px;padding:11px 13px;border-radius:8px;background:#17253a}
+.trig-reference-note strong{display:block;margin-bottom:4px;color:var(--gold);font-size:11px}
+.trig-reference-note p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.synth-lab-layout{display:grid;grid-template-columns:minmax(265px,.72fr) minmax(0,1.28fr);gap:16px;align-items:start}
+.synth-controls-panel,.synth-visual-panel{padding:17px;min-width:0}
+.synth-partials-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 8px}
+.synth-partials-head h3{margin:3px 0 0;font-size:15px}
+.synth-partial-controls{display:grid;gap:6px;max-height:430px;overflow:auto;padding-right:3px}
+.synth-partial-row{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(110px,1.2fr);align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:#0e1929}
+.synth-partial-enable{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.synth-partial-enable input{accent-color:var(--teal);width:15px;height:15px;flex:0 0 auto}
+.synth-partial-enable span{display:grid;min-width:0}
+.synth-partial-enable b{font-size:10px;color:var(--text)}
+.synth-partial-enable small{font-size:9px;color:var(--muted2);font-family:var(--mono)}
+.synth-coefficient{display:grid;grid-template-columns:minmax(40px,1fr) 42px;align-items:center;gap:7px;min-width:0}
+.synth-coefficient input{width:100%;min-width:0;accent-color:var(--gold)}
+.synth-coefficient output{text-align:right;font:10px var(--mono);color:var(--gold)}
+.synth-readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.synth-readout>div{padding:9px;border:1px solid var(--line);border-radius:8px;background:#0e1929}
+.synth-readout span{display:block;color:var(--muted2);font:9px var(--mono);letter-spacing:.04em}
+.synth-readout strong{display:block;margin-top:4px;font-size:14px;color:var(--text)}
+.synth-view-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:5px;border-radius:9px;background:#0d1726}
+.synth-view-tab{border:1px solid transparent;border-radius:7px;padding:8px 11px;background:transparent;color:var(--muted);font-size:11px;font-weight:600}
+.synth-view-tab:hover{color:var(--text);background:#17263a}
+.synth-view-tab.active{background:#1b3338;color:var(--teal);border-color:#35524f}
+.synth-plot-view[hidden]{display:none!important}
+.synth-plot-view{min-width:0}
+.synth-canvas{height:320px}
+.synth-view-caption{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.synth-formula-strip{margin-top:14px;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.synth-formula-strip strong{max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:right;font:11px/1.7 var(--mono)}
+.synth-explanation{margin-top:12px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;background:#122231}
+.synth-explanation strong{display:block;margin-bottom:5px;color:#a6d6c9;font-size:11px}
+.synth-explanation p{margin:0;color:#b5c3cc;font-size:10px;line-height:1.65}
+.synth-expectation{margin-top:16px}
+@media(max-width:1050px){.trig-explorer-grid{grid-template-columns:1fr}.synth-lab-layout{grid-template-columns:1fr}.synth-partial-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .trig-explorer{padding:13px}.trig-explorer-grid{gap:12px}.trig-circle-canvas{height:290px}
+  .trig-explanation{padding:11px}.trig-identity-formula{font-size:11px}
+  .trig-value-box{grid-template-columns:minmax(76px,.75fr) minmax(0,1.25fr);font-size:9px}
+  .synth-controls-panel,.synth-visual-panel{padding:12px}.synth-partial-controls{grid-template-columns:1fr}
+  .synth-partial-row{grid-template-columns:minmax(100px,.85fr) minmax(110px,1.15fr)}
+  .synth-view-tabs{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .synth-view-tab{padding:8px 5px;font-size:9px}.synth-canvas{height:275px}
+  .synth-formula-strip strong{text-align:left}
+}
+
+.trig-circle-canvas{touch-action:none;cursor:crosshair}.trig-drag-hint{margin:0 2px 8px;color:var(--muted2);font-size:10px;line-height:1.55}
+
+
+/* v0.8 — dimostrazione estesa della prostaferesi e parziali con limite di sicurezza */
+.trig-open-proof{display:inline-flex;margin-top:12px;padding:8px 0;color:var(--teal);font-size:11px}
+.trig-open-proof[hidden]{display:none!important}
+.formula-entry-prostaferesis{border-color:#3a605d;background:linear-gradient(135deg,#142734,#111d30)}
+.formula-study-button{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:9px 12px;border:1px solid #3c726a;border-radius:8px;background:#142b31;color:#9be0d2;font-size:11px;font-weight:650}
+.formula-study-button:hover{background:#1b3a3d;border-color:#5f9e91}
+.prostaferesis-study{margin:18px 0 22px;padding:21px;border-color:#34514f}
+.prostaferesis-study[hidden]{display:none!important}
+.prostaferesis-study-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.prostaferesis-study-header h2{margin:5px 0 7px;font-size:21px}
+.prostaferesis-study-header p{margin:0;color:var(--muted);font-size:12px;line-height:1.7;max-width:760px}
+.proof-section{padding:18px 0;border-bottom:1px solid var(--line)}
+.proof-section:last-of-type{border-bottom:0}
+.proof-step{font:600 9px var(--mono);letter-spacing:.13em;color:var(--teal)}
+.proof-section h3{margin:6px 0 9px;font-size:16px;color:var(--text)}
+.proof-section p,.proof-list{font-size:12px;line-height:1.8;color:#bdc9d2}
+.proof-section p{margin:8px 0}
+.proof-list{padding-left:22px;margin:10px 0}
+.proof-list li{padding-left:4px;margin:6px 0}
+.proof-equation{margin:9px 0;padding:11px 13px;border:1px solid #2b3c50;border-radius:8px;background:#0d1826;color:#f2d18a;text-align:center;font:600 13px/1.7 var(--mono);overflow-wrap:anywhere}
+.proof-equation-result{border-color:#3e6e65;background:#142a31;color:#9de2d1}
+.proof-steps{display:grid;gap:7px;margin:12px 0}
+.proof-steps>div{display:grid;grid-template-columns:minmax(155px,.36fr) minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:8px;background:#142236;border:1px solid #263a52}
+.proof-steps b{font-size:11px;color:#a6d7cd}
+.proof-steps span{font-size:11px;line-height:1.7;color:#e0e8ed;overflow-wrap:anywhere}
+.proof-note{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:#2a281f;color:#d4c9a9;font-size:11px;line-height:1.7}
+.proof-note b{color:var(--gold)}
+.proof-interpretations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+.proof-interpretations article{padding:12px;border:1px solid var(--line);border-radius:8px;background:#111d30}
+.proof-interpretations b{display:block;color:#a6d7cd;font-size:11px;margin-bottom:5px}
+.proof-interpretations p{font-size:10px;line-height:1.7;margin:0}
+.proof-source-note{padding:12px 14px;border-radius:8px;background:#101b2a;color:var(--muted);font-size:10px;line-height:1.7}
+.synth-partial-row.is-out-of-band{opacity:.52;background:#0c1420;border-style:dashed}
+.synth-partial-row input:disabled{cursor:not-allowed;filter:grayscale(1);opacity:.4}
+.synth-partial-enable input:disabled{accent-color:#68798b}
+.synth-safety-note{margin:8px 0 12px;padding:9px 11px;border-left:2px solid var(--gold);border-radius:0 7px 7px 0;background:#28271f;color:#d0c49f;font-size:9px;line-height:1.65}
+.synth-coefficient-summary{margin:8px 0 0;padding:8px 10px;border-radius:7px;background:#0f1b29;color:#aebdc8;font:9px/1.7 var(--mono);overflow-wrap:anywhere}
+@media(max-width:720px){
+ .prostaferesis-study{padding:14px}
+ .prostaferesis-study-header{display:block}
+ .prostaferesis-study-header>.text-button{margin-top:9px}
+ .proof-steps>div{grid-template-columns:1fr;gap:4px}
+ .proof-interpretations{grid-template-columns:1fr}
+ .proof-equation{font-size:10px;padding:9px}
+}

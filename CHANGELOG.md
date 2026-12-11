@@ -1,4 +1,23 @@
+## 0.7 — Cerchio unitario e sintesi additiva
+
+- Aggiunto un esploratore interattivo del cerchio unitario con identità fondamentale, periodicità, simmetrie rispetto agli assi e all’origine, addizione, sottrazione, duplicazione e prostaferesi per somma e differenza di seni.
+- Selezione degli angoli in gradi o radianti, trascinamento dei punti sul cerchio, disegno aggiornato e spiegazioni geometriche e algebriche con valori numerici.
+- Aggiunto un laboratorio di sintesi additiva con fondamentale regolabile, otto parziali configurabili e coefficienti modificabili.
+- Preset per sinusoide, dente di sega, onda quadra e onda triangolare.
+- Tre rappresentazioni: componenti e somma, forma d’onda risultante e spettro a righe; aggiunto ascolto del segnale generato nel browser.
+- Nessuna dipendenza esterna aggiunta; nessun accesso al microfono.
+
 # Registro delle modifiche
+
+## 0.8 — Prostaferesi spiegata e sintesi estesa
+
+- Portato il limite del laboratorio di sintesi additiva da 8 a 24 armoniche configurabili.
+- Aggiunta una protezione di frequenza: le componenti superiori a 18 kHz o al 45% della frequenza di campionamento restano visibili ma non vengono riprodotte.
+- Mantenuta la normalizzazione del segnale prima dell'ascolto per evitare clipping quando si sommano molte componenti.
+- Corretto il disegno della prostaferesi: nella somma viene rappresentata l'ordinata del punto medio della corda; nella differenza viene mostrata la differenza orientata delle ordinate dei due punti.
+- Reso esplicito il caso cos(b) < 0: il punto medio può trovarsi sul prolungamento opposto della direzione media; la proiezione è con segno, la lunghezza OM è |cos(b)|.
+- Aggiunta una trattazione completa della prostaferesi basata sulla dispensa: semisomma e semidifferenza, costruzione geometrica, dimostrazione algebrica, differenza di seni, legame con la duplicazione ed esempio svolto.
+
 
 ## 0.6 — Registrazioni reali, teoria estesa e formulario adattivo
 

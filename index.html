@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-    <meta name="description" content="SONORA: laboratorio interattivo di acustica. Esplora onde, fase, sovrapposizione, battimenti e microfoni.">
+    <meta name="description" content="SONORA: laboratorio interattivo di acustica. Esplora il cerchio unitario, le identità trigonometriche, le onde, i battimenti, i microfoni e la sintesi armonica.">
   <title>SONORA — Laboratorio di acustica</title>
   <link rel="icon" href="assets/sonora-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
+  <script defer src="extras.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -23,7 +24,7 @@
       <div class="sidebar-label">SPAZIO DI LAVORO</div>
       <nav class="main-nav">
         <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" data-view="labs"><span class="nav-icon">⌁</span><span>Lab</span><span class="nav-count">3</span></button>
+        <button class="nav-item" data-view="labs"><span class="nav-icon">⌁</span><span>Lab</span><span class="nav-count">4</span></button>
         <button class="nav-item" data-view="review"><span class="nav-icon">✓</span><span>Ripasso</span></button>
         <button class="nav-item" data-view="formulas"><span class="nav-icon">∑</span><span>Formulario</span></button>
       </nav>
@@ -91,7 +92,7 @@
 
       <section class="view" id="view-labs">
         <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> LABORATORI INTERATTIVI</div><h1>Laboratori</h1><p class="intro">Ogni laboratorio mostra il risultato e spiega perché si verifica.</p></div>
-        <div class="lab-tabs"><button class="lab-tab active" data-lab="phase">01 · Fase</button><button class="lab-tab" data-lab="beats">02 · Battimenti</button><button class="lab-tab" data-lab="microphones">03 · Microfoni</button></div>
+        <div class="lab-tabs"><button class="lab-tab active" data-lab="phase">01 · Fase</button><button class="lab-tab" data-lab="beats">02 · Battimenti</button><button class="lab-tab" data-lab="microphones">03 · Microfoni</button><button class="lab-tab" data-lab="synthesis">04 · Armoniche</button></div>
 
         <div class="lab-view active" id="lab-phase">
           <div class="lab-title-row"><div><span class="tag tag-teal">LEZIONE 03 · FASE</span><h2>Confronto di fase</h2><p>Due sinusoidi, stessa frequenza. Cambia la fase della seconda e osserva la somma.</p></div><div class="lab-title-actions"><button class="text-button" data-review-from-lab="3">Ripassa teoria 03 →</button><div class="live-indicator"><span></span> CALCOLO AUTOMATICO</div></div></div>
@@ -187,7 +188,7 @@
           </div>
           <div class="panel visualization-panel mic-signal-panel">
             <div class="panel-heading"><div><span class="eyebrow">SEGNALI RICEVUTI</span><h3>Confronto nel tempo</h3></div><span class="plot-unit">stesso riferimento temporale</span></div>
-            <div class="chart-legend"><span><i class="legend-dot teal"></i> MIC 1</span><span><i class="legend-dot blue"></i> MIC 2</span><span><i class="legend-dot result"></i> Somma</span></div>
+            <div class="chart-legend"><span><i class="legend-dot teal"></i> MIC 1</span><span><i class="legend-dot blue"></i> MIC 2</span><span><i class="legend-dot" style="background:#e9f0f5"></i> Somma</span></div>
             <canvas id="mic-signal-canvas" class="plot-canvas mic-signal-canvas" aria-label="Grafico dei segnali ricevuti dai due microfoni e della loro somma"></canvas>
             <div class="chart-axis-label"><span>0</span><span id="mic-chart-span">tempo · 3 periodi</span></div>
             <p class="mic-chart-note">Il grafico usa come riferimento l'arrivo al MIC 1. Il segnale del MIC 2 è spostato in base alla differenza dei tempi di percorrenza.</p>
@@ -201,6 +202,33 @@
             <div class="formula-strip"><span>Ritardo e differenza di fase</span><strong>Δt = Δr / c &nbsp; · &nbsp; Δφ = −2π f Δt (rad)</strong></div>
           </div>
           <div class="mic-model-note"><strong>Modello utilizzato</strong><p>Sorgente puntiforme in campo libero, microfoni omnidirezionali ideali e propagazione senza riflessioni. La pressione diminuisce con la distanza secondo un modello proporzionale a 1/r. La scena è una vista dall’alto: non rappresenta la propagazione reale in due dimensioni. Per il tono puro la fase è quella della sinusoide; per il suono armonico è riferita alla fondamentale; per il rumore e le registrazioni è soltanto una fase di riferimento, perché il segnale contiene molte frequenze.</p><p>Quando scegli un campione reale, il file viene trattato come segnale emesso al tempo zero. La simulazione aggiunge ritardo e attenuazione in base alla posizione dei microfoni; non ricostruisce la sorgente fisica originale né la stanza in cui è avvenuta la registrazione.</p></div>
+        </div>
+        <div class="lab-view" id="lab-synthesis">
+          <div class="lab-title-row"><div><span class="tag tag-gold">LEZIONE 05 · SUONI COMPLESSI</span><h2>Somma delle parziali</h2><p>Imposta una fondamentale, seleziona le parziali armoniche e modifica i coefficienti. Osserva componenti, forma d’onda e spettro.</p></div><div class="lab-title-actions"><div class="live-indicator"><span></span> CALCOLO AUTOMATICO</div></div></div>
+          <div class="synth-lab-layout">
+            <aside class="panel synth-controls-panel">
+              <div class="panel-heading"><div><span class="eyebrow">PARAMETRI DEL SEGNALE</span><h3>Configura il suono</h3></div><span class="control-glyph">∑</span></div>
+              <div class="control-group"><div class="control-label"><label for="synth-fundamental">Frequenza fondamentale · f₀</label><output id="synth-fundamental-value">110 Hz</output></div><input id="synth-fundamental" type="range" min="55" max="880" step="1" value="110"><div class="range-ends"><span>55 Hz</span><span>880 Hz</span></div></div>
+              <div class="control-group"><div class="control-label"><label for="synth-preset">Configurazione iniziale</label></div>
+                <select id="synth-preset" class="source-select"><option value="sine">Sinusoide pura</option><option value="saw">Dente di sega · armoniche decrescenti</option><option value="square">Onda quadra · armoniche dispari</option><option value="triangle">Onda triangolare · armoniche dispari</option><option value="custom">Configurazione personalizzata</option></select>
+                <p class="micro-note">Il laboratorio gestisce fino a 24 armoniche. Le componenti oltre il limite di frequenza sicuro sono disattivate automaticamente; il coefficiente di ciascuna componente è regolabile tra −1 e +1.</p>
+              </div>
+              <div class="synth-partials-head"><div><span class="eyebrow">SERIE ARMONICA</span><h3>Parziali disponibili</h3></div><span class="plot-unit">cₙ · ampiezza relativa</span></div>
+              <div id="synth-partial-controls" class="synth-partial-controls"></div>
+              <div class="synth-readout"><div><span>PARZIALI ATTIVE</span><strong id="synth-active-count">1 / 24</strong></div><div><span>FREQUENZA MASSIMA</span><strong id="synth-max-frequency">110 Hz</strong></div></div><p class="synth-safety-note" id="synth-safety-note">Massimo 24 parziali. Le componenti troppo vicine o superiori al limite di Nyquist vengono escluse automaticamente dalla riproduzione.</p>
+              <button class="button button-primary button-full" id="play-synth"><span class="play-icon">▶</span> Ascolta il suono risultante</button><p class="micro-note">Audio generato localmente dal browser. Non viene richiesto l'accesso al microfono.</p>
+            </aside>
+            <div class="panel synth-visual-panel">
+              <div class="panel-heading"><div><span class="eyebrow">ANALISI DEL SEGNALE</span><h3>Tre rappresentazioni</h3></div><span class="plot-unit">modello additivo</span></div>
+              <div class="synth-view-tabs" role="tablist" aria-label="Rappresentazione del segnale"><button class="synth-view-tab active" data-synth-view="components" role="tab" aria-selected="true">Componenti + somma</button><button class="synth-view-tab" data-synth-view="wave" role="tab" aria-selected="false">Forma d'onda</button><button class="synth-view-tab" data-synth-view="spectrum" role="tab" aria-selected="false">Spettro</button></div>
+              <div class="synth-plot-view active" id="synth-view-components"><div class="chart-legend" id="synth-component-legend"><span><i class="legend-dot teal"></i> H1</span><span><i class="legend-dot result"></i> Somma</span></div><canvas id="synth-components-canvas" class="plot-canvas synth-canvas" aria-label="Grafico cartesiano delle parziali e della loro somma"></canvas><div class="chart-axis-label"><span>Tempo normalizzato</span><span>Due periodi di f₀ →</span></div><p class="synth-view-caption">Ogni curva sottile rappresenta il contributo di una parziale; la curva più marcata è la somma istante per istante.</p></div>
+              <div class="synth-plot-view" id="synth-view-wave" hidden><div class="chart-legend"><span><i class="legend-dot result"></i> Segnale risultante</span><span class="plot-unit">ampiezza relativa</span></div><canvas id="synth-wave-canvas" class="plot-canvas synth-canvas" aria-label="Forma d'onda risultante dalla somma delle parziali"></canvas><div class="chart-axis-label"><span>Tempo normalizzato</span><span>Due periodi di f₀ →</span></div><p class="synth-view-caption">La forma d'onda è il risultato della somma di tutte le parziali abilitate, con i coefficienti impostati a sinistra.</p></div>
+              <div class="synth-plot-view" id="synth-view-spectrum" hidden><div class="chart-legend"><span><i class="legend-dot teal"></i> Ampiezza delle componenti</span><span class="plot-unit">frequenza in Hz</span></div><canvas id="synth-spectrum-canvas" class="plot-canvas synth-canvas" aria-label="Spettro a righe delle parziali selezionate"></canvas><div class="chart-axis-label"><span>Frequenza</span><span>Ordine armonico crescente →</span></div><p class="synth-view-caption">Ogni linea indica una componente a frequenza n·f₀. L'altezza della linea rappresenta il valore assoluto del coefficiente; il segno indica un'inversione di fase di 180°.</p></div>
+              <div class="formula-strip synth-formula-strip"><span>Segnale risultante</span><strong id="synth-formula">x(t) = Σ cₙ sen(2π n f₀ t)</strong></div><p class="synth-coefficient-summary" id="synth-coefficient-summary">Coefficienti attivi: c₁ = 1.</p>
+              <div class="synth-explanation" id="synth-explanation" aria-live="polite"><strong>Che cosa stai osservando</strong><p>Con una sola parziale, la risultante è una sinusoide. Aggiungendo componenti armoniche, la forma d'onda si modifica anche se la frequenza fondamentale resta la stessa.</p></div>
+            </div>
+          </div>
+          <div class="lab-expectation synth-expectation"><div class="expectation-heading"><span class="eyebrow">RISULTATO ATTESO</span><h3>La fondamentale stabilisce il periodo</h3><p>Le parziali modificano la forma d'onda risultante. Se le frequenze sono multipli interi di f₀, la somma si ripete ogni T₀ = 1/f₀.</p></div><div class="expectation-detail"><strong>fₙ = n · f₀</strong><span>Un coefficiente negativo equivale a invertire la componente, cioè ad aggiungere una fase di 180°.</span></div></div>
         </div>
       </section>
 
@@ -224,7 +252,50 @@
       </section>
 
       <section class="view" id="view-formulas">
-        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> CONSULTAZIONE RAPIDA</div><h1>Formulario <span>di acustica.</span></h1><p class="intro">Le relazioni delle quattro lezioni e dei laboratori, con il significato dei simboli e le unità di misura.</p></div>
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> CONSULTAZIONE RAPIDA</div><h1>Formulario <span>di acustica.</span></h1><p class="intro">Le relazioni delle lezioni e dei laboratori, con il significato dei simboli, le unità e un esploratore interattivo delle identità trigonometriche.</p></div>
+        <section class="panel trig-explorer" aria-labelledby="trig-explorer-title">
+          <div class="panel-heading trig-heading"><div><span class="eyebrow">LABORATORIO TRIGONOMETRICO</span><h2 id="trig-explorer-title">Il cerchio unitario</h2><p>Modifica gli angoli e scegli un'identità. Il disegno e la spiegazione si aggiornano insieme.</p></div><span class="tag tag-teal">GEOMETRIA · IDENTITÀ</span></div>
+          <div class="trig-explorer-grid">
+            <div class="trig-plot-panel">
+              <div class="trig-plot-legend"><span><i class="legend-dot teal"></i> Angolo α / θ</span><span><i class="legend-dot gold"></i> Angolo β</span><span><i class="legend-dot result"></i> Risultato</span></div>
+              <canvas id="trig-circle-canvas" class="trig-circle-canvas" aria-label="Cerchio unitario interattivo con angoli, coordinate e proiezioni"></canvas>
+              <div class="chart-axis-label"><span>Asse x · coseno</span><span>Asse y · seno</span></div><p class="trig-drag-hint">Trascina il punto sul cerchio: nelle identità a due angoli puoi spostare entrambi i punti.</p>
+              <div class="trig-coordinate-readout" id="trig-coordinate-readout" aria-live="polite"></div>
+            </div>
+            <div class="trig-control-panel">
+              <div class="control-group"><div class="control-label"><label for="trig-identity">Identità da esplorare</label></div>
+                <select id="trig-identity" class="source-select">
+                  <option value="coordinates">Coordinate di un angolo</option>
+                  <option value="fundamental">Identità fondamentale</option>
+                  <option value="periodicity">Periodicità</option>
+                  <option value="symmetry">Simmetria: angolo −θ (asse x)</option><option value="symmetry-pi-minus">Simmetria: angolo π−θ (asse y)</option><option value="symmetry-pi-plus">Simmetria: angolo π+θ (origine)</option>
+                  <option value="addition">Formule di addizione</option>
+                  <option value="subtraction">Formule di sottrazione</option>
+                  <option value="duplication">Formule di duplicazione</option>
+                  <option value="prosthaphaeresis">Somma di due seni · prostaferesi</option><option value="sine-difference">Differenza di due seni · prostaferesi</option>
+                </select>
+              </div>
+              <div class="control-group"><div class="control-label"><label for="trig-angle-unit">Unità angolare</label><output id="trig-unit-value">gradi</output></div>
+                <select id="trig-angle-unit" class="source-select"><option value="deg">Gradi (°)</option><option value="rad">Radianti (rad)</option></select>
+                <p class="micro-note">Le formule sono espresse in radianti; puoi impostare gli angoli in gradi o radianti.</p>
+              </div>
+              <div class="control-group"><div class="control-label"><label for="trig-angle-a" id="trig-angle-a-label">Angolo θ</label><output id="trig-angle-a-value">45°</output></div>
+                <input id="trig-angle-a" type="range" min="-360" max="360" step="1" value="45"><div class="range-ends"><span id="trig-angle-a-min">−360°</span><span id="trig-angle-a-max">360°</span></div>
+              </div>
+              <div class="control-group" id="trig-beta-control"><div class="control-label"><label for="trig-angle-b" id="trig-angle-b-label">Angolo β</label><output id="trig-angle-b-value">30°</output></div>
+                <input id="trig-angle-b" type="range" min="-360" max="360" step="1" value="30"><div class="range-ends"><span id="trig-angle-b-min">−360°</span><span id="trig-angle-b-max">360°</span></div>
+              </div>
+              <div class="control-group" id="trig-k-control" hidden><div class="control-label"><label for="trig-k">Numero di giri completi k</label></div>
+                <select id="trig-k" class="source-select"><option value="-2">k = −2</option><option value="-1">k = −1</option><option value="0">k = 0</option><option value="1" selected>k = 1</option><option value="2">k = 2</option></select>
+              </div>
+              <div class="trig-explanation" aria-live="polite"><span class="eyebrow">CHE COSA STA ACCADENDO</span><h3 id="trig-explanation-title">Coordinate sul cerchio</h3>
+                <div class="trig-identity-formula" id="trig-identity-formula">P = (cos θ, sen θ)</div>
+                <p id="trig-explanation-text"></p><div class="trig-value-box" id="trig-explanation-values"></div><button class="text-button trig-open-proof" id="trig-open-proof" type="button" data-prostaferesis-open aria-controls="prostaferesis-study" aria-expanded="false" hidden>Apri la trattazione completa sulla prostaferesi →</button>
+              </div>
+            </div>
+          </div>
+          <div class="trig-reference-note"><strong>Come leggere il disegno</strong><p>Il raggio ha sempre lunghezza 1. La proiezione orizzontale del punto è il coseno; quella verticale è il seno. Quando un angolo supera un giro, il punto può tornare nella stessa posizione: cambia il numero di rotazioni, non il punto finale.</p></div>
+        </section>
         <div class="formula-list">
           <article class="formula-entry"><div class="formula-entry-head"><span class="formula-index">01</span><div><h3>Periodo e frequenza</h3><p>Il periodo è il reciproco della frequenza.</p></div><span class="formula-lesson">LEZ. 02</span></div><div class="formula-expression">f = <span class="fraction"><i>1</i><b>T</b></span> <span class="formula-sep">·</span> T = <span class="fraction"><i>1</i><b>f</b></span></div><div class="formula-units">f in hertz (Hz) · T in secondi (s)</div></article>
           <article class="formula-entry"><div class="formula-entry-head"><span class="formula-index">02</span><div><h3>Velocità di propagazione</h3><p>Collega frequenza e lunghezza d'onda.</p></div><span class="formula-lesson">LEZ. 02</span></div><div class="formula-expression">v = f λ</div><div class="formula-units">v in m/s · f in Hz · λ in metri (m)</div></article>
@@ -240,8 +311,99 @@
           <article class="formula-entry"><div class="formula-entry-head"><span class="formula-index">12</span><div><h3>Periodo del battimento</h3><p>Intervallo tra due massimi consecutivi dell’inviluppo.</p></div><span class="formula-lesson">LEZ. 04</span></div><div class="formula-expression">T<sub>b</sub> = <span class="fraction"><i>1</i><b>f<sub>b</sub></b></span></div><div class="formula-units">Tᵦ in secondi · fᵦ in hertz · vale se fᵦ ≠ 0</div></article>
           <article class="formula-entry"><div class="formula-entry-head"><span class="formula-index">13</span><div><h3>Inviluppo dei battimenti</h3><p>Per due sinusoidi di uguale ampiezza e fase iniziale nulla.</p></div><span class="formula-lesson">LEZ. 04</span></div><div class="formula-expression">A<sub>inv</sub>(t) = 2A |cos(π(f<sub>1</sub> − f<sub>2</sub>)t)|</div><div class="formula-units">Ampiezza dell’inviluppo in funzione del tempo</div></article>
           <article class="formula-entry"><div class="formula-entry-head"><span class="formula-index">14</span><div><h3>Somma di due sinusoidi</h3><p>Forma ottenuta con la formula di prostaferesi, per ampiezze uguali.</p></div><span class="formula-lesson">LEZ. 04</span></div><div class="formula-expression formula-expression-stacked"><span>p<sub>ris</sub>(t) = 2A sin(2πf<sub>m</sub>t)</span><span>· cos(π(f<sub>1</sub> − f<sub>2</sub>)t)</span></div><div class="formula-units">Il seno descrive l’oscillazione rapida; il coseno descrive il fattore lento</div></article>
+          <article class="formula-entry formula-entry-prostaferesis">
+            <div class="formula-entry-head"><span class="formula-index">15</span><div><h3>Prostaferesi del seno</h3><p>Trasformare la somma o la differenza di due seni in un prodotto, con dimostrazione geometrica e algebrica.</p></div><span class="formula-lesson">TRIGONOMETRIA</span></div>
+            <div class="formula-expression formula-expression-stacked"><span>sen x + sen y = 2 sen((x+y)/2) cos((x−y)/2)</span><span>sen x − sen y = 2 cos((x+y)/2) sen((x−y)/2)</span></div>
+            <div class="formula-units">Definisci prima semisomma e semidifferenza; poi segui la costruzione e la dimostrazione.</div>
+            <button type="button" class="formula-study-button" data-prostaferesis-open aria-controls="prostaferesis-study" aria-expanded="false">Apri la dimostrazione completa →</button>
+          </article>
         </div>
         <div class="formula-note"><span>i</span><p>Attenzione alle unità: se la pulsazione è espressa in rad/s, il tempo deve essere espresso in secondi. Prima di sostituire i valori nelle formule, converti sempre millisecondi e kilohertz quando necessario.</p></div>
+
+        <section class="prostaferesis-study panel" id="prostaferesis-study" hidden aria-labelledby="prostaferesis-study-title">
+          <div class="prostaferesis-study-header">
+            <div><span class="eyebrow">APPROFONDIMENTO · DISPENSA DI TRIGONOMETRIA, SEZIONE 5</span><h2 id="prostaferesis-study-title">Prostaferesi del seno: dalla coppia di angoli al prodotto</h2><p>La spiegazione segue il percorso della dispensa: punto medio angolare, costruzione sul cerchio, dimostrazione algebrica e lettura del risultato.</p></div>
+            <button class="text-button" type="button" data-prostaferesis-close>Chiudi ×</button>
+          </div>
+          <section class="proof-section">
+            <span class="proof-step">5.1 · LE VARIABILI GIUSTE</span><h3>Semisomma e semidifferenza</h3>
+            <p>Partiamo da due angoli reali, <b>x</b> e <b>y</b>. Introduciamo due nuove quantità:</p>
+            <div class="proof-equation">a = (x + y)/2 &nbsp;&nbsp;&nbsp; b = (x − y)/2</div>
+            <p><b>a</b> è la semisomma: il punto medio tra x e y sulla retta degli angoli. <b>b</b> è la semidifferenza: misura, con segno, quanto i due angoli si discostano dal punto medio.</p>
+            <div class="proof-equation">x = a + b &nbsp;&nbsp;&nbsp; y = a − b</div>
+            <p>Le relazioni inverse si verificano sommando e sottraendo:</p>
+            <div class="proof-steps">
+              <div><b>Somma</b><span>a + b = (x+y)/2 + (x−y)/2 = (2x)/2 = x</span></div>
+              <div><b>Differenza</b><span>a − b = (x+y)/2 − (x−y)/2 = (2y)/2 = y</span></div>
+            </div>
+            <p>Quindi i due angoli si possono riscrivere come <b>x = a+b</b> e <b>y = a−b</b>: sono disposti simmetricamente intorno al loro punto medio a.</p>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">5.2 · LA COSTRUZIONE GEOMETRICA</span><h3>La corda e il suo punto medio</h3>
+            <p>Sul cerchio unitario consideriamo i punti <b>P₊</b> e <b>P₋</b> associati agli angoli a+b e a−b. I raggi OP₊ e OP₋ hanno entrambi lunghezza 1 e formano con il raggio di angolo a gli angoli opposti +b e −b.</p>
+            <ol class="proof-list">
+              <li>Il triangolo OP₊P₋ è isoscele, perché OP₊ = OP₋ = 1.</li>
+              <li>La mediana condotta da O al punto medio M della corda P₊P₋ è anche perpendicolare alla corda e bisettrice dell’angolo in O. Perciò M si trova sulla direzione del raggio di angolo a.</li>
+              <li>Nel triangolo rettangolo OMP₊, la proiezione orientata del raggio unitario sulla direzione a vale cos b.</li>
+              <li>L’ordinata del punto medio M è quindi <b>yM = sen a · cos b</b>.</li>
+            </ol>
+            <div class="proof-equation">M = cos b · (cos a, sen a) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; yM = sen a cos b</div>
+            <p>Ma M è il punto medio della corda: la sua ordinata è anche la media delle ordinate dei due estremi.</p>
+            <div class="proof-equation">yM = [sen(a+b) + sen(a−b)] / 2</div>
+            <p>Uguagliando le due espressioni otteniamo:</p>
+            <div class="proof-equation proof-equation-result">sen(a+b) + sen(a−b) = 2 sen a cos b</div>
+            <div class="proof-note"><b>Una precisazione importante per gli angoli generali.</b> La proiezione orientata è cos b. Se cos b è negativo, il punto medio M cade sul prolungamento opposto della direzione a: la lunghezza geometrica OM è |cos b|, mentre la proiezione con segno resta cos b. Il disegno interattivo evidenzia proprio questo caso, senza attribuire a un segmento una lunghezza negativa.</div>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">5.3 · LA DIMOSTRAZIONE ALGEBRICA</span><h3>La somma: passaggio per passaggio</h3>
+            <div class="proof-steps">
+              <div><b>1 · Riscrivere gli argomenti</b><span>sen x + sen y = sen(a+b) + sen(a−b)</span></div>
+              <div><b>2 · Applicare addizione e sottrazione</b><span>sen(a+b) = sen a cos b + cos a sen b<br>sen(a−b) = sen a cos b − cos a sen b</span></div>
+              <div><b>3 · Sostituire entrambe le espressioni</b><span>(sen a cos b + cos a sen b) + (sen a cos b − cos a sen b)</span></div>
+              <div><b>4 · Eliminare le parentesi</b><span>sen a cos b + cos a sen b + sen a cos b − cos a sen b</span></div>
+              <div><b>5 · Cancellare i termini opposti e raccogliere</b><span>sen a cos b + sen a cos b = 2 sen a cos b</span></div>
+            </div>
+            <div class="proof-equation proof-equation-result">sen x + sen y = 2 sen((x+y)/2) cos((x−y)/2)</div>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">ESTENSIONE · DIFFERENZA DI DUE SENI</span><h3>Che cosa cambia quando sottraiamo?</h3>
+            <p>La dispensa propone anche, tra gli esercizi, la differenza sen(u+v) − sen(u−v). Si usa la stessa coppia di formule, ma si sottraggono le due espressioni: questa volta si cancellano i termini sen a cos b.</p>
+            <div class="proof-equation">sen(a+b) − sen(a−b)</div>
+            <div class="proof-equation">= (sen a cos b + cos a sen b) − (sen a cos b − cos a sen b)</div>
+            <div class="proof-equation">= sen a cos b + cos a sen b − sen a cos b + cos a sen b</div>
+            <div class="proof-equation proof-equation-result">= 2 cos a sen b</div>
+            <p>Sostituendo a e b:</p>
+            <div class="proof-equation proof-equation-result">sen x − sen y = 2 cos((x+y)/2) sen((x−y)/2)</div>
+            <p>Nel disegno questo risultato è la differenza orientata delle ordinate dei due punti: sen x − sen y. Il valore può essere positivo, negativo o nullo a seconda della configurazione.</p>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">5.4 · TRE LETTURE DA NON CONFONDERE</span><h3>Algebra, geometria e trasformazione</h3>
+            <div class="proof-interpretations">
+              <article><b>Lettura algebrica</b><p>Si riscrivono x e y come a+b e a−b. Le formule di addizione e sottrazione producono due termini misti che si cancellano quando si sommano; nella differenza, invece, si cancellano i due termini sen a cos b.</p></article>
+              <article><b>Lettura geometrica</b><p>I punti sul cerchio sono simmetrici rispetto al raggio di angolo medio a. La corda ha il punto medio sulla direzione di a; la proiezione orientata introduce cos b.</p></article>
+              <article><b>Lettura come trasformazione</b><p>La somma dei due seni diventa il prodotto di 2 sen a, legato alla posizione media, e cos b, legato alla separazione. La differenza diventa 2 cos a sen b.</p></article>
+            </div>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">6 · COLLEGAMENTO CON LA DUPLICAZIONE</span><h3>La duplicazione come caso particolare</h3>
+            <p>Nella formula generale della somma scegliamo x = 2α e y = 0:</p>
+            <div class="proof-equation">sen(2α) + sen(0) = 2 sen((2α+0)/2) cos((2α−0)/2)</div>
+            <div class="proof-equation">sen(2α) + 0 = 2 sen α cos α</div>
+            <p>Quindi sen(2α) = 2 sen α cos α. La duplicazione è un caso particolare della prostaferesi. Il ragionamento inverso non vale: la sola formula di duplicazione non dimostra la formula generale per due angoli indipendenti.</p>
+          </section>
+          <section class="proof-section">
+            <span class="proof-step">ESEMPIO GUIDATO · ESERCIZIO DELLA DISPENSA</span><h3>Riscrivere una somma come prodotto</h3>
+            <p>Calcoliamo sen 75° + sen 15° usando la prostaferesi.</p>
+            <div class="proof-steps">
+              <div><b>Semisomma</b><span>(75° + 15°)/2 = 45°</span></div>
+              <div><b>Semidifferenza</b><span>(75° − 15°)/2 = 30°</span></div>
+              <div><b>Applicare la formula</b><span>sen 75° + sen 15° = 2 sen 45° cos 30°</span></div>
+              <div><b>Sostituire i valori noti</b><span>= 2 · (√2/2) · (√3/2) = √6/2</span></div>
+            </div>
+          </section>
+          <div class="proof-source-note">Contenuto riorganizzato dalla dispensa condivisa: § 5.1–5.4, § 6.1–6.2 ed esercizi 2–3 con relative soluzioni. La distinzione tra proiezione orientata e lunghezza |OM| è esplicitata qui per rendere corretta la visualizzazione anche quando cos b è negativo.</div>
+        </section>
+
       </section>
 
       <section class="view" id="view-lesson">

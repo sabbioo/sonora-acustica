@@ -1,6 +1,18 @@
 # SONORA — Laboratorio interattivo di acustica
 
-Versione **0.6** di un ambiente interattivo per lo studio dell’acustica. Il percorso segue quattro moduli e mette in relazione schede teoriche, simulazioni e autoverifica. Le schede teoriche pertinenti aprono direttamente i laboratori collegati; da ogni laboratorio si può tornare alla sezione teorica corrispondente. Ogni laboratorio descrive il risultato atteso e le condizioni del modello.
+Versione **0.8** di un ambiente interattivo per lo studio dell’acustica. Il percorso comprende il ripasso delle prime quattro lezioni, laboratori interattivi e un nuovo modulo pratico collegato alla Lezione 05. Schede teoriche, simulazioni e autoverifica sono pensate per essere consultate insieme. Le schede teoriche pertinenti aprono direttamente i laboratori collegati; da ogni laboratorio si può tornare alla sezione teorica corrispondente. Ogni laboratorio descrive il risultato atteso e le condizioni del modello.
+
+
+## Aggiornamenti della versione 0.8
+
+- La dimostrazione completa della prostaferesi si apre dal formulario o dal riquadro dell’esploratore trigonometrico. Include semisomma/semidifferenza, costruzione geometrica, dimostrazione algebrica, differenza di seni, collegamento con la duplicazione ed esempio svolto.
+- La costruzione grafica distingue la media delle ordinate (somma di seni) dalla differenza orientata delle ordinate (differenza di seni). Nei casi con cos(b) negativo viene mostrato il punto medio sul prolungamento opposto della direzione media.
+- Il laboratorio di sintesi passa da 8 a 24 parziali massime. Le componenti oltre 18 kHz o oltre il 45% della frequenza di campionamento sono disattivate per sicurezza; la somma viene normalizzata prima dell’ascolto.
+
+## Moduli aggiunti nella versione 0.7
+
+- **Esploratore del cerchio unitario**: coordinate e proiezioni, identità fondamentale, periodicità, simmetrie rispetto agli assi e all’origine, formule di addizione e sottrazione, duplicazione e prostaferesi per somma e differenza di seni. Gli angoli sono regolabili in gradi o radianti; si possono trascinare i punti sul cerchio oppure usare gli slider. Disegno, valori e spiegazione geometrica/algebrica si aggiornano a ogni configurazione.
+- **Laboratorio di sintesi additiva**: scelta della fondamentale, fino a 24 parziali configurabili e coefficienti modificabili. Preset disponibili: sinusoide, dente di sega, onda quadra e triangolare. Le tre viste mostrano componenti con somma, forma d’onda risultante e spettro a righe. È disponibile anche l’ascolto generato nel browser. In questa versione le frequenze delle componenti sono multipli interi di f₀: si tratta quindi di una serie armonica; la gestione di parziali inarmoniche potrà essere aggiunta in seguito.
 
 ## Contenuto
 
@@ -9,9 +21,17 @@ Versione **0.6** di un ambiente interattivo per lo studio dell’acustica. Il pe
 - **Battimenti**: si impostano due frequenze; il sito mostra inviluppo, frequenza media, frequenza di battimento e periodo, con una spiegazione aggiornata al caso scelto.
 - **Posizionamento dei microfoni**: si trascinano due microfoni in una scena 2D vista dall'alto. La selezione della sorgente comprende tre modelli generati nel browser (tono puro, corda vibrante con armoniche, rumore bianco) e sei registrazioni reali del dataset ESC-10: abbaio di cane, pioggia, ticchettio di orologio, crepitio del fuoco, elicottero e motosega. Le registrazioni si caricano da GitHub/CDN quando vengono selezionate, quindi per questi sei esempi è necessaria una connessione Internet.
 - **Risultato atteso nel laboratorio microfoni**: la spiegazione cambia in base alla sorgente e alla geometria. Per il tono puro mostra l'ampiezza di picco teorica della somma nei casi di fase; per la sorgente armonica calcola gli sfasamenti delle armoniche; per rumore e registrazioni reali spiega perché non esiste una fase globale e mostra la somma dei campioni ritardati. I file reali sono usati come segnali di partenza: la simulazione applica ritardo geometrico e attenuazione ideale, ma non ricostruisce l'ambiente originale o la direttività della sorgente.
-- **Ripasso delle quattro lezioni**: schede teoriche consultabili per modulo, con definizioni, formule, esempi e note sulle confusioni più comuni. Le schede su fase, sovrapposizione, battimenti e microfoni includono un collegamento diretto al laboratorio pertinente.
+- **Ripasso delle prime quattro lezioni**: schede teoriche consultabili per modulo, con definizioni, formule, esempi e note sulle confusioni più comuni. Le schede su fase, sovrapposizione, battimenti e microfoni includono un collegamento diretto al laboratorio pertinente.
 - **Autoverifica**: banca di domande suddivisa per lezione. Si può avviare un test completo oppure concentrarsi su un singolo modulo. Ogni risposta riceve una spiegazione.
-- **Formulario**: relazioni principali delle quattro lezioni e dei laboratori.
+- **Formulario**: relazioni principali delle lezioni e dei laboratori, con esploratore interattivo del cerchio unitario.
+
+## Esploratore del cerchio unitario
+
+Le identità implementate seguono la dispensa di trigonometria allegata al percorso: coordinate seno/coseno, identità fondamentale, periodicità con k giri completi, simmetria per −θ, π−θ e π+θ, formule di addizione e sottrazione, duplicazione, somma di due seni e differenza di due seni. Gli angoli si possono regolare in gradi o radianti. Nel caso di due angoli, i punti possono essere trascinati separatamente sul cerchio; le spiegazioni riportano semisomma, semidifferenza e confronto numerico fra i due membri. La dimostrazione completa della prostaferesi riprende la sezione 5 della dispensa: definizioni, costruzione sulla corda, passaggi algebrici, differenza di seni, relazione con la duplicazione ed esempio numerico.
+
+## Laboratorio di sintesi additiva
+
+Il segnale è modellato come somma di un massimo di 24 componenti sinusoidali: `x(t) = Σ cₙ sen(2π n f₀ t)`. Il cursore della fondamentale imposta `f₀`; per ogni armonica si può scegliere se attivarla e assegnare un coefficiente `cₙ` da −1 a +1. I preset sono sinusoide, dente di sega, onda quadra e onda triangolare. I coefficienti negativi invertono la fase della componente di 180°. Le visualizzazioni condividono la stessa configurazione: contributi e somma, forma d’onda risultante, spettro a righe.
 
 ## Avvio locale su Linux
 
@@ -75,7 +95,7 @@ Le schede seguono i contenuti dei materiali di studio allegati:
 
 ## Pubblicazione su GitHub Pages
 
-La pubblicazione è rimandata finché la versione locale non sarà stata verificata e approvata. Prima di pubblicare, ricordare che GitHub Pages non offre un accesso riservato tramite il solo link: il sito pubblicato può essere pubblico. Non inserire dati personali, credenziali o informazioni riservate nei contenuti pubblici.
+Il sito è pensato per essere pubblicato con GitHub Pages dal branch `main`, cartella `/` (root). Dopo aver verificato la versione locale, gli aggiornamenti si pubblicano con un normale commit e `git push`: chi utilizza SONORA deve soltanto aprire il link del sito nel browser, senza installare o avviare nulla. Il repository e il sito sono pubblici; non inserire dati personali, credenziali o informazioni riservate nei contenuti.
 
 ## Versione 0.5
 
@@ -131,6 +151,7 @@ Le registrazioni non sono toni puri: il controllo della frequenza nel laboratori
 - Ampliate le schede di teoria con spiegazioni estese ed esempi.
 - Corretto il formulario: le formule lunghe si adattano alla larghezza della scheda e la relazione di prostaferesi è disposta su due righe.
 
+<<<<<<< HEAD
 ## Licenze
 
 SONORA contiene codice e materiali didattici con licenze distinte.
@@ -138,3 +159,11 @@ Consulta [LICENSES.md](LICENSES.md) e
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 per i rispettivi ambiti e le attribuzioni.
 
+=======
+
+## Pubblicazione
+
+Il progetto è statico e può essere pubblicato con GitHub Pages. Per mantenere il repository ordinato, usare il nome `sonora-acustica` e caricare il contenuto di questa cartella nella radice del repository. In GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**.
+
+Prima di pubblicare, scegliere e aggiungere una licenza per il codice e per i contenuti originali. I campioni audio mantengono le licenze e le attribuzioni indicate nella sezione precedente.
+>>>>>>> 84aa8d6 (Improve prostaferesis geometry and expand harmonic synthesis)
